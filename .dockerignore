@@ -14,7 +14,6 @@
 /storage/logs/*
 Dockerfile
 docker-compose.yml
-docker/
 .phpunit.result.cache
 npm-debug.log
 yarn-debug.log
