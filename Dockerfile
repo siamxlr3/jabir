@@ -15,7 +15,7 @@ COPY composer.json composer.lock ./
 RUN composer install --no-dev --optimize-autoloader --no-scripts
 
 # --- Stage 3: Final Production Image ---
-FROM php:8.1-fpm
+FROM php:8.2-fpm
 
 # Install system dependencies and Nginx
 RUN apt-get update && apt-get install -y \
