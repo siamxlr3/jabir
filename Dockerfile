@@ -8,11 +8,16 @@ COPY . .
 RUN npm run build
 
 # --- Stage 2: Install PHP Dependencies ---
-FROM composer:2 AS composer-builder
+FROM php:8.2-fpm AS composer-builder
+
+# Install composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app
 COPY composer.json composer.lock ./
-RUN composer install --no-dev --optimize-autoloader --no-scripts
+RUN apt-get update && apt-get install -y git unzip libzip-dev zip && \
+    docker-php-ext-install zip && \
+    composer install --no-dev --optimize-autoloader --no-scripts
 
 # --- Stage 3: Final Production Image ---
 FROM php:8.2-fpm
